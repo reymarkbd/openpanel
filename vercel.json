@@ -16,8 +16,9 @@
       ]
     },
     "start": {
-      "root": "apps/start",
-      "framework": "tanstack-start",
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "apps/start/Dockerfile",
       "bindings": [
         { "type": "service", "service": "api", "format": "url", "env": "API_URL_SSR" }
       ]
@@ -26,7 +27,7 @@
   "daemons": {
     "worker": {
       "root": ".",
-      "entrypoint": "apps/worker/Dockerfile",
+      "entrypoint": "apps/api/Dockerfile.worker",
       "instances": { "sin1": 1 }
     }
   },
