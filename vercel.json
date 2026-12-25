@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "services": {
+    "api": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "apps/api/Dockerfile",
+      "routes": [
+        {
+          "src": "/api/(.*)",
+          "transforms": [
+            { "type": "request.path", "op": "set", "args": "/$1" }
+          ]
+        }
+      ]
+    },
+    "start": {
+      "root": "apps/start",
+      "framework": "tanstack-start",
+      "bindings": [
+        { "type": "service", "service": "api", "format": "url", "env": "API_URL_SSR" }
+      ]
+    }
+  },
+  "daemons": {
+    "worker": {
+      "root": ".",
+      "entrypoint": "apps/worker/Dockerfile",
+      "instances": { "sin1": 1 }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "start" } }
+  ]
+}
